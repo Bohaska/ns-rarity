@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rarity</title>
+  <meta name="description" content="Predict what rarity your nation would or will be. Please note this is not official.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏅</text></svg>">
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+  <div class="site">
+    <header class="header">
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <div class="title-row">
+        <h1>Rarity</h1>
+        <span class="medal" aria-hidden="true">🏅</span>
+      </div>
+      <p class="attribution"><a href="https://gist.github.com/Sitethief/460e7dad929ab51558348c3936abdced" target="_blank" rel="noreferrer noopener">Original by Sitethief</a>, rewritten for browser use by <a href="https://github.com/Kractero/hare" target="_blank" rel="noreferrer noopener">Kractero</a>, refitted to Season 5 cards by <a href="https://www.nationstates.net/nation=jiangbei" target="_blank" rel="noreferrer noopener">Jiangbei</a></p>
+      <p class="caption">Predict what rarity your nation would or will be. Please note this is not official.</p>
+      <p class="additional">This calculator should be taken as an estimate. One gold stat is worth one point. All other attributes are defined relative to a gold stat. Stat weights were estimated through automatically testing weights for accuracy, with some manual adjustments for rounder numbers.</p>
+
+      <div class="columns">
+        <div class="form">
+          <form id="fetchForm" class="form">
+            <div class="field"><label for="contact">User Agent <span class="sub">(Main Nation)</span></label><input id="contact" name="contact" type="text" maxlength="40" autocomplete="off" required></div>
+            <p class="model-error" id="modelError" role="alert" hidden></p>
+            <div class="field"><label for="nation">Nation</label><input id="nation" name="nation" type="text" maxlength="40" autocomplete="off" required></div>
+            <div class="button-row">
+              <button id="fetchButton" class="button" type="submit">Fetch Stats</button>
+            </div>
+          </form>
+
+          <form id="statsForm" class="form">
+            <div class="stats">
+              <p>Staff and Authorship <span class="sub">(manual entry)</span></p>
+              <div class="stats-grid">
+                <div class="field"><label for="issues">Issues Authored</label><input id="issues" name="issues" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="ga">GA Resolutions</label><input id="ga" name="ga" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="sc">SC Resolutions</label><input id="sc" name="sc" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="historical">UN Resolutions</label><input id="historical" name="historical" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="staff">Site Staff or Issues Editor</label><input id="staff" type="checkbox"></div>
+                <div class="field"><label for="secretary">WA Secretariat</label><input id="secretary" type="checkbox"></div>
+              </div>
+            </div>
+            <div class="stats">
+              <p>Nation Stats <span class="sub">(can be fetched)</span></p>
+              <div class="stats-grid">
+                <div class="field"><label for="gold">Gold Stats <span class="sub">(top 1%)</span></label><input id="gold" name="gold" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="silver">Orange Stats <span class="sub">(top 5%)</span></label><input id="silver" name="silver" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="bronze">Green Stats <span class="sub">(top 10%)</span></label><input id="bronze" name="bronze" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="worldFirst">World #1 Stats</label><input id="worldFirst" name="worldFirst" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="worldTop10">World #2–10 Stats</label><input id="worldTop10" name="worldTop10" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="endorsements">WA Endorsements</label><input id="endorsements" name="endorsements" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="deckRank">Cards Rank</label><input id="deckRank" name="deckRank" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="deckValue">Deck Value</label><input id="deckValue" name="deckValue" type="number" min="0" step="any" value="0"></div>
+                <div class="field"><label for="governor">Governor</label><input id="governor" type="checkbox"></div>
+                <div class="field"><label for="founder">Founder</label><input id="founder" type="checkbox"></div>
+                <div class="field"><label for="delegate">WA Delegate</label><input id="delegate" type="checkbox"></div>
+                <div class="field"><label for="honor">Commended or Condemned</label><input id="honor" type="checkbox"></div>
+              </div>
+            </div>
+            <div class="button-row">
+              <button class="button" type="submit">Calculate Rarity</button>
+              <button id="resetButton" class="button outline" type="button">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="side">
+          <div id="terminal" class="terminal" role="log" aria-live="polite"></div>
+
+          <section>
+            <h2>Rarity by Score</h2>
+            <p class="small">Share of Season 5 cards by calculated score. The 95% interval covers the middle 95% of scores for each rarity. Hover or drag for other scores.</p>
+            <div class="graph" aria-hidden="true">
+              <div class="graph-y"><span>100%</span><span>50%</span><span>0%</span></div>
+              <div id="graphPlot" class="graph-plot">
+                <svg id="graphAreas" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+                <div id="graphCursor" class="graph-line cursor" hidden><span></span></div>
+                <div id="graphResult" class="graph-line" hidden><span></span></div>
+              </div>
+              <div id="graphX" class="graph-x"></div>
+              <div class="graph-title">Calculated score</div>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>Rarity</th><th>95% Interval</th><th id="shareHead">Share</th></tr></thead>
+              <tbody id="shareRows"></tbody>
+            </table>
+          </section>
+
+          <section id="historyPanel" hidden>
+            <div class="section-head">
+              <h2>History</h2>
+              <button id="clearHistory" class="link-button" type="button">Clear</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Nation</th><th>Points</th><th>Rarity</th></tr></thead>
+                <tbody id="historyRows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="reference">
+        <section>
+          <h2>Point Values</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+                <thead><tr><th>Attribute</th><th>Points</th></tr></thead>
+                <tbody>
+                  <tr><td>Gold stat (top 1%)</td><td>1</td></tr>
+                  <tr><td>Orange stat (top 5%)</td><td>0.1</td></tr>
+                  <tr><td>Green stat (top 10%)</td><td>0.01</td></tr>
+                  <tr><td>World #1 stat (on top of gold)</td><td>2</td></tr>
+                  <tr><td>World #2–10 stat (on top of gold)</td><td>0.1</td></tr>
+                  <tr><td>Governor</td><td>1.4</td></tr>
+                  <tr><td>Founder</td><td>0.2</td></tr>
+                  <tr><td>WA Delegate (at least 1 endorsement)*</td><td>4</td></tr>
+                  <tr><td>Each WA endorsement</td><td>0.015</td></tr>
+                  <tr><td>First issue authored</td><td>10</td></tr>
+                  <tr><td>Additional issue authored</td><td>2</td></tr>
+                  <tr><td>GA resolution</td><td>1.6</td></tr>
+                  <tr><td>SC resolution</td><td>2.5</td></tr>
+                  <tr><td>UN resolution</td><td>3</td></tr>
+                  <tr><td>Commended or condemned (counted once)</td><td>25</td></tr>
+                  <tr><td>Site Staff or Issues Editor</td><td>30</td></tr>
+                  <tr><td>WA Secretariat</td><td>10</td></tr>
+                  <tr><td>Cards rank 1–50 / 51–100 / 101–250 / 251–1,000</td><td>4 / 2 / 1 / 0.5</td></tr>
+                  <tr><td>Deck value (outside the top 1,000)</td><td>log₁₀(1 + value ÷ 10,000)</td></tr>
+                </tbody>
+              </table>
+          </div>
+          <p class="small">* Delegates without WA endorsements did not get a bonus in Season 5.</p>
+        </section>
+      </div>
+    </main>
+
+  </div>
+  <script src="app.js?v=11"></script>
+</body>
+</html>
