@@ -324,7 +324,7 @@ function statSnapshot() {
 
 // Everything here describes one nation, so clear it when a different one is entered.
 function clearNation() {
-  for (const id of [...STAT_FIELDS, 'issues', 'proposed', 'coauthored', 'historical']) $(id).value = 0;
+  for (const id of [...STAT_FIELDS, 'issues', 'proposed', 'coauthored']) $(id).value = 0;
   for (const id of [...ROLE_FIELDS, 'staff', 'secretary']) $(id).checked = false;
   state.hasData = false;
   state.fetched = null;
@@ -351,7 +351,6 @@ function calcScore() {
   const issues = Math.max(0, Math.floor(number('issues')));
   const proposed = Math.max(0, Math.floor(number('proposed')));
   const coauthored = Math.max(0, Math.floor(number('coauthored')));
-  const hist = Math.max(0, Math.floor(number('historical')));
   const end = Math.max(0, number('endorsements'));
   const deckRank = Math.max(0, number('deckRank'));
   const secretary = $('secretary').checked ? 1 : 0;
@@ -368,8 +367,7 @@ function calcScore() {
   add('WA Delegate', 4 * delegate * (end > 0 ? 1 : 0));
   add('WA Endorsements', 0.015 * end, `${end} * 0.015 = ${(0.015 * end).toFixed(2)}`);
   add('Issues Authored', issues > 0 ? 10 + 2 * Math.max(0, issues - 1) : 0, issues > 0 ? `10 + 2 * ${issues - 1} = ${(10 + 2 * Math.max(0, issues - 1)).toFixed(2)}` : '0');
-  const resolutions = proposed + hist;
-  add('Resolutions Proposed', resolutions > 0 ? 6 + 2 * (resolutions - 1) : 0, resolutions > 0 ? `6 + 2 * ${resolutions - 1} = ${(6 + 2 * (resolutions - 1)).toFixed(2)}` : '0');
+  add('GA/SC/UN Resolutions Proposed', proposed > 0 ? 6 + 2 * (proposed - 1) : 0, proposed > 0 ? `6 + 2 * ${proposed - 1} = ${(6 + 2 * (proposed - 1)).toFixed(2)}` : '0');
   add('GA/SC Resolutions Coauthored', 0.5 * coauthored, `${coauthored} * 0.50 = ${(0.5 * coauthored).toFixed(2)}`);
   add('Commended or Condemned', 25 * honor);
   add('Site Staff or Issues Editor', 30 * staff);
