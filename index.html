@@ -6,7 +6,7 @@
   <title>Rarity</title>
   <meta name="description" content="Predict what rarity your nation would or will be. Please note this is not official.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏅</text></svg>">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <div class="site">
@@ -42,8 +42,8 @@
               <p>Staff and Authorship <span class="sub">(manual entry)</span></p>
               <div class="stats-grid">
                 <div class="field"><label for="issues">Issues Authored</label><input id="issues" name="issues" type="number" min="0" step="1" value="0"></div>
-                <div class="field"><label for="proposed">GA/SC/UN Resolutions Proposed</label><input id="proposed" name="proposed" type="number" min="0" step="1" value="0"></div>
-                <div class="field"><label for="coauthored">GA/SC Resolutions Coauthored</label><input id="coauthored" name="coauthored" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="proposed">Resolutions Authored <span class="sub">Excluding co-authorships (GA, SC or UN)</span></label><input id="proposed" name="proposed" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="coauthored">Resolutions Co-authored <span class="sub">(GA, SC or UN)</span></label><input id="coauthored" name="coauthored" type="number" min="0" step="1" value="0"></div>
                 <div class="field"><label for="staff">Site Staff or Issues Editor</label><input id="staff" type="checkbox"></div>
                 <div class="field"><label for="secretary">WA Secretariat</label><input id="secretary" type="checkbox"></div>
               </div>
@@ -127,9 +127,9 @@
                   <tr><td>Each WA endorsement</td><td>0.015</td></tr>
                   <tr><td>First issue authored</td><td>10</td></tr>
                   <tr><td>Additional issue authored</td><td>2</td></tr>
-                  <tr><td>First GA/SC/UN resolution proposed</td><td>6</td></tr>
-                  <tr><td>Additional GA/SC/UN resolution proposed</td><td>2</td></tr>
-                  <tr><td>GA/SC resolution coauthored (including in-text credit)</td><td>0.5</td></tr>
+                  <tr><td>First resolution authored (GA, SC or UN)</td><td>6</td></tr>
+                  <tr><td>Additional resolution authored (GA, SC or UN)</td><td>2</td></tr>
+                  <tr><td>Resolution co-authored (GA, SC or UN, including in-text credit)</td><td>0.5</td></tr>
                   <tr><td>Commended or condemned (counted once)</td><td>25</td></tr>
                   <tr><td>Site Staff or Issues Editor</td><td>30</td></tr>
                   <tr><td>WA Secretariat</td><td>10</td></tr>
@@ -143,6 +143,6 @@
     </main>
 
   </div>
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>

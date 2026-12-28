@@ -367,8 +367,8 @@ function calcScore() {
   add('WA Delegate', 4 * delegate * (end > 0 ? 1 : 0));
   add('WA Endorsements', 0.015 * end, `${end} * 0.015 = ${(0.015 * end).toFixed(2)}`);
   add('Issues Authored', issues > 0 ? 10 + 2 * Math.max(0, issues - 1) : 0, issues > 0 ? `10 + 2 * ${issues - 1} = ${(10 + 2 * Math.max(0, issues - 1)).toFixed(2)}` : '0');
-  add('GA/SC/UN Resolutions Proposed', proposed > 0 ? 6 + 2 * (proposed - 1) : 0, proposed > 0 ? `6 + 2 * ${proposed - 1} = ${(6 + 2 * (proposed - 1)).toFixed(2)}` : '0');
-  add('GA/SC Resolutions Coauthored', 0.5 * coauthored, `${coauthored} * 0.50 = ${(0.5 * coauthored).toFixed(2)}`);
+  add('Resolutions Authored', proposed > 0 ? 6 + 2 * (proposed - 1) : 0, proposed > 0 ? `6 + 2 * ${proposed - 1} = ${(6 + 2 * (proposed - 1)).toFixed(2)}` : '0');
+  add('Resolutions Co-authored', 0.5 * coauthored, `${coauthored} * 0.50 = ${(0.5 * coauthored).toFixed(2)}`);
   add('Commended or Condemned', 25 * honor);
   add('Site Staff or Issues Editor', 30 * staff);
   add('WA Secretariat', 10 * secretary);
