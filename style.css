@@ -175,3 +175,4 @@ section h2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
   .field input:not([type="checkbox"]) { width: 180px; }
   .stats-grid { grid-template-columns: 1fr; }
 }
+.footer { margin-top: 4rem; }
