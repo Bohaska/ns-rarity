@@ -9,71 +9,71 @@ const ZDAY_SCALES = new Set([81, 82, 83, 84]);
 // Common, Uncommon, Rare, Ultra-Rare, Epic, Legendary]. Bands never cross a cutoff.
 // From work/s5_score_bands.py (Z-Day scales and Testlandia excluded).
 const SCORE_BANDS = [
-  [0, [98729, 53, 2, 0, 0, 0]],
-  [0.2, [33907, 85, 4, 0, 0, 0]],
-  [0.45, [5752, 28, 0, 0, 0, 0]],
-  [0.6, [1087, 28, 1, 0, 0, 0]],
-  [0.65, [1071, 67, 0, 0, 0, 0]],
-  [0.7, [172, 707, 0, 0, 0, 0]],
-  [0.75, [92, 843, 0, 0, 0, 0]],
-  [0.8, [34, 2016, 0, 0, 0, 0]],
-  [0.95, [58, 7973, 2, 0, 0, 0]],
-  [1.2, [75, 14592, 0, 0, 0, 0]],
-  [1.7, [33, 11254, 3, 0, 0, 0]],
-  [2.18, [5, 4896, 9, 0, 0, 0]],
-  [2.68, [1, 2459, 4, 0, 0, 0]],
-  [2.93, [1, 929, 122, 0, 0, 0]],
-  [3.08, [0, 217, 74, 0, 0, 0]],
-  [3.13, [0, 188, 80, 0, 0, 0]],
-  [3.18, [0, 43, 516, 0, 0, 0]],
-  [3.23, [0, 23, 257, 0, 0, 0]],
-  [3.28, [0, 22, 706, 0, 0, 0]],
-  [3.43, [0, 22, 1030, 0, 0, 0]],
-  [3.68, [0, 41, 2642, 0, 0, 0]],
+  [0, [98740, 53, 2, 0, 0, 0]],
+  [0.2, [33915, 85, 4, 0, 0, 0]],
+  [0.45, [5748, 28, 1, 0, 0, 0]],
+  [0.6, [1089, 29, 0, 0, 0, 0]],
+  [0.65, [1073, 67, 0, 0, 0, 0]],
+  [0.7, [153, 717, 0, 0, 0, 0]],
+  [0.75, [92, 837, 0, 0, 0, 0]],
+  [0.8, [34, 2014, 0, 0, 0, 0]],
+  [0.95, [58, 8001, 2, 0, 0, 0]],
+  [1.2, [75, 14574, 0, 0, 0, 0]],
+  [1.7, [33, 11253, 3, 0, 0, 0]],
+  [2.18, [5, 4895, 9, 0, 0, 0]],
+  [2.68, [1, 2462, 4, 0, 0, 0]],
+  [2.93, [1, 922, 122, 0, 0, 0]],
+  [3.08, [0, 245, 89, 0, 0, 0]],
+  [3.13, [0, 161, 69, 0, 0, 0]],
+  [3.18, [0, 39, 518, 0, 0, 0]],
+  [3.23, [0, 24, 289, 0, 0, 0]],
+  [3.28, [0, 18, 676, 0, 0, 0]],
+  [3.43, [0, 21, 1034, 0, 0, 0]],
+  [3.68, [0, 41, 2640, 0, 0, 0]],
   [4.18, [1, 11, 3083, 0, 0, 0]],
-  [5.18, [0, 6, 4289, 3, 0, 0]],
-  [7.64, [0, 0, 1214, 2, 0, 0]],
-  [8.64, [0, 1, 435, 1, 0, 0]],
-  [9.14, [0, 0, 225, 6, 0, 0]],
-  [9.39, [0, 0, 116, 9, 0, 0]],
-  [9.54, [0, 0, 40, 15, 0, 0]],
-  [9.59, [0, 0, 30, 5, 0, 0]],
-  [9.64, [0, 0, 19, 54, 0, 0]],
-  [9.69, [0, 0, 4, 34, 0, 0]],
-  [9.74, [0, 0, 10, 107, 0, 0]],
+  [5.18, [0, 6, 4286, 3, 0, 0]],
+  [7.64, [0, 0, 1209, 2, 0, 0]],
+  [8.64, [0, 1, 436, 1, 0, 0]],
+  [9.14, [0, 0, 224, 6, 0, 0]],
+  [9.39, [0, 0, 122, 11, 0, 0]],
+  [9.54, [0, 0, 39, 13, 0, 0]],
+  [9.59, [0, 0, 28, 5, 0, 0]],
+  [9.64, [0, 0, 14, 64, 0, 0]],
+  [9.69, [0, 0, 4, 28, 0, 0]],
+  [9.74, [0, 0, 10, 108, 0, 0]],
   [9.89, [0, 0, 17, 179, 0, 0]],
-  [10.14, [0, 0, 26, 337, 0, 0]],
-  [10.64, [0, 0, 10, 636, 0, 0]],
-  [11.64, [0, 0, 2, 1122, 0, 0]],
-  [13.64, [0, 0, 0, 1709, 0, 0]],
-  [17.64, [0, 0, 0, 283, 0, 0]],
+  [10.14, [0, 0, 27, 333, 0, 0]],
+  [10.64, [0, 0, 9, 638, 0, 0]],
+  [11.64, [0, 0, 2, 1121, 0, 0]],
+  [13.64, [0, 0, 0, 1710, 0, 0]],
+  [17.64, [0, 0, 0, 281, 0, 0]],
   [18.54, [0, 0, 0, 1021, 0, 0]],
-  [22.54, [0, 0, 0, 441, 0, 0]],
-  [24.54, [0, 0, 0, 203, 0, 0]],
-  [25.54, [0, 0, 0, 112, 1, 0]],
-  [26.04, [0, 0, 0, 63, 0, 0]],
-  [26.29, [0, 0, 0, 56, 4, 0]],
-  [26.54, [0, 0, 0, 6, 45, 0]],
-  [26.79, [0, 0, 0, 3, 65, 0]],
-  [27.04, [0, 0, 0, 3, 92, 0]],
+  [22.54, [0, 0, 0, 440, 0, 0]],
+  [24.54, [0, 0, 0, 205, 0, 0]],
+  [25.54, [0, 0, 0, 111, 1, 0]],
+  [26.04, [0, 0, 0, 62, 0, 0]],
+  [26.29, [0, 0, 0, 57, 4, 0]],
+  [26.54, [0, 0, 0, 5, 49, 0]],
+  [26.79, [0, 0, 0, 4, 62, 0]],
+  [27.04, [0, 0, 0, 2, 94, 0]],
   [27.54, [0, 0, 0, 3, 215, 0]],
-  [28.54, [0, 0, 0, 1, 387, 0]],
-  [30.54, [0, 0, 0, 0, 652, 0]],
-  [34.54, [0, 0, 0, 0, 205, 0]],
-  [36.58, [0, 0, 0, 0, 316, 0]],
+  [28.54, [0, 0, 0, 1, 385, 0]],
+  [30.54, [0, 0, 0, 0, 654, 0]],
+  [34.54, [0, 0, 0, 0, 204, 0]],
+  [36.58, [0, 0, 0, 0, 315, 0]],
   [40.58, [0, 0, 0, 0, 83, 1]],
-  [42.58, [0, 0, 0, 0, 61, 2]],
+  [42.58, [0, 0, 0, 0, 60, 2]],
   [44.58, [0, 0, 0, 0, 3, 30]],
   [46.58, [0, 0, 0, 0, 0, 63]],
   [52.58, [0, 0, 0, 0, 0, 120]]
 ];
 // Middle 95% of calculated scores for each actual rarity, from work/s5_score_bands.py.
-const SCORE_INTERVALS = [[0, 0.56], [0.76, 2.96], [3.19, 9.28], [9.77, 25.9], [26.8, 42.9], [44.88, 145.33]];
+const SCORE_INTERVALS = [[0, 0.56], [0.76, 2.96], [3.19, 9.27], [9.76, 25.88], [26.78, 42.88], [44.85, 145.33]];
 // The graph squeezes high scores together so the low thresholds stay readable.
 const GRAPH_MAX = 80;
 const graphX = score => 100 * Math.log1p(Math.min(Math.max(score, 0), GRAPH_MAX)) / Math.log1p(GRAPH_MAX);
 const HISTORY_LIMIT = 10;
-const STAT_FIELDS = ['gold', 'silver', 'bronze', 'worldFirst', 'worldTop10', 'endorsements', 'deckRank', 'deckValue'];
+const STAT_FIELDS = ['gold', 'silver', 'bronze', 'worldFirst', 'worldTop10', 'endorsements', 'deckRank'];
 const ROLE_FIELDS = ['governor', 'founder', 'delegate', 'honor'];
 
 const MESSAGES = {
@@ -272,13 +272,12 @@ function parseNation(doc) {
   const census = nation.getElementsByTagName('CENSUS')[0];
   const scales = census ? Array.from(census.getElementsByTagName('SCALE')) : [];
   let gold = 0, silver = 0, bronze = 0, worldFirst = 0, worldTopTen = 0;
-  let deckRank = 0, deckValue = 0;
+  let deckRank = 0;
   for (const scale of scales) {
     const id = Number(scale.getAttribute('id'));
     if (ZDAY_SCALES.has(id)) continue;
     const rank = Number(textOf(scale, 'RANK'));
     const prank = Number(textOf(scale, 'PRANK'));
-    const score = Number(textOf(scale, 'SCORE'));
     if (!Number.isFinite(rank) || rank <= 0) continue;
     if (Number.isFinite(prank)) {
       if (prank <= 1) gold++;
@@ -287,7 +286,7 @@ function parseNation(doc) {
     }
     if (rank === 1) worldFirst++;
     if (rank <= 10) worldTopTen++;
-    if (id === 86) { deckRank = rank; deckValue = Number.isFinite(score) ? score : 0; }
+    if (id === 86) deckRank = rank;
   }
   const honor = Array.from(nation.getElementsByTagName('WABADGE')).some(badge => {
     const type = (badge.getAttribute('type') || '').toLowerCase();
@@ -298,7 +297,7 @@ function parseNation(doc) {
     status, region, population, endorsements,
     gold, silver, bronze,
     worldFirst, worldTop10: Math.max(0, worldTopTen - worldFirst),
-    deckRank, deckValue,
+    deckRank,
     delegate: status.toLowerCase().includes('delegate'),
     honor
   };
@@ -312,7 +311,6 @@ function populateForm(data, regionFlags) {
   $('worldTop10').value = data.worldTop10;
   $('endorsements').value = data.endorsements;
   $('deckRank').value = data.deckRank;
-  $('deckValue').value = Number(data.deckValue.toFixed(2));
   $('governor').checked = regionFlags.governor;
   $('founder').checked = regionFlags.founder;
   $('delegate').checked = data.delegate;
@@ -356,7 +354,6 @@ function calcScore() {
   const hist = Math.max(0, Math.floor(number('historical')));
   const end = Math.max(0, number('endorsements'));
   const deckRank = Math.max(0, number('deckRank'));
-  const deckValue = Math.max(0, number('deckValue'));
   const secretary = $('secretary').checked ? 1 : 0;
 
   const components = [];
@@ -377,19 +374,12 @@ function calcScore() {
   add('Commended or Condemned', 25 * honor);
   add('Site Staff or Issues Editor', 30 * staff);
   add('WA Secretariat', 10 * secretary);
-  let deckBonus;
-  let deckDetail;
-  if (deckRank > 0 && deckRank <= 1000) {
-    if (deckRank <= 50) deckBonus = 4;
-    else if (deckRank <= 100) deckBonus = 2;
-    else if (deckRank <= 250) deckBonus = 1;
-    else deckBonus = 0.5;
-    deckDetail = `Rank ${deckRank}`;
-  } else {
-    deckBonus = Math.log10(1 + deckValue / 10000);
-    deckDetail = `log10(1 + ${deckValue.toFixed(2)} / 10000) = ${deckBonus.toFixed(2)}`;
-  }
-  add('Deck', deckBonus, deckDetail);
+  let deckBonus = 0;
+  if (deckRank > 0 && deckRank <= 50) deckBonus = 4;
+  else if (deckRank > 50 && deckRank <= 100) deckBonus = 2;
+  else if (deckRank > 100 && deckRank <= 250) deckBonus = 1;
+  else if (deckRank > 250 && deckRank <= 1000) deckBonus = 0.5;
+  add('Cards Rank', deckBonus, `Rank ${deckRank}`);
 
   // Rounded so floating-point error can't push a score off an exact cutoff.
   const total = Number(components.reduce((sum, c) => sum + c.val, 0).toFixed(8));
