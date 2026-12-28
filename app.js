@@ -325,7 +325,7 @@ function statSnapshot() {
 // Everything here describes one nation, so clear it when a different one is entered.
 function clearNation() {
   for (const id of [...STAT_FIELDS, 'issues', 'proposed', 'coauthored']) $(id).value = 0;
-  for (const id of [...ROLE_FIELDS, 'staff', 'secretary']) $(id).checked = false;
+  for (const id of [...ROLE_FIELDS, 'staff', 'secretary', 'confirmManual']) $(id).checked = false;
   state.hasData = false;
   state.fetched = null;
   state.log = [];
@@ -404,6 +404,9 @@ function renderResult() {
   const { total, tier, tierIndex, next } = result;
   clearTerminal();
   for (const line of state.log) addLine(line.text, line.cls);
+  if (!$('confirmManual').checked) {
+    addLine('Warning: Staff and Authorship is not confirmed. For accurate results, enter it manually and tick "I confirm this is correct".', 'error');
+  }
   addLine(`${shownName()} ${MESSAGES[tier]} (${total.toFixed(2)})` +
     (next !== null ? ` ${next.toFixed(2)} points to ${TIERS[tierIndex + 1]}.` : ''), TIER_CLASS[tierIndex]);
   addLine('Contributing factors:');
@@ -545,8 +548,10 @@ function init() {
     setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
   });
   el.fetchForm.addEventListener('input', () => showFormError(''));
-  el.statsForm.addEventListener('input', () => {
+  el.statsForm.addEventListener('input', event => {
     if (state.busy) return;
+    // Confirming only updates a result that's already shown.
+    if (event.target.id === 'confirmManual' && !state.hasData) return;
     state.hasData = true;
     renderResult();
   });
