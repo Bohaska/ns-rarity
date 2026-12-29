@@ -17,63 +17,63 @@ const SCORE_BANDS = [
   [0.7, [139, 732, 0, 0, 0, 0]],
   [0.75, [90, 831, 0, 0, 0, 0]],
   [0.8, [27, 2021, 0, 0, 0, 0]],
-  [0.95, [58, 7992, 0, 0, 0, 0]],
-  [1.2, [60, 10334, 0, 0, 0, 0]],
+  [0.95, [58, 7994, 0, 0, 0, 0]],
+  [1.2, [60, 10332, 0, 0, 0, 0]],
   [1.7, [45, 14943, 2, 0, 0, 0]],
   [2.18, [7, 5059, 10, 0, 0, 0]],
   [2.68, [1, 2180, 2, 0, 0, 0]],
-  [2.93, [0, 1278, 5, 0, 0, 0]],
+  [2.93, [0, 1279, 5, 0, 0, 0]],
   [3.08, [0, 475, 4, 0, 0, 0]],
-  [3.13, [1, 242, 12, 0, 0, 0]],
+  [3.13, [1, 241, 12, 0, 0, 0]],
   [3.18, [0, 41, 591, 0, 0, 0]],
   [3.23, [0, 28, 312, 0, 0, 0]],
-  [3.28, [0, 18, 735, 0, 0, 0]],
-  [3.43, [0, 19, 1024, 0, 0, 0]],
-  [3.68, [0, 44, 2645, 0, 0, 0]],
-  [4.18, [0, 12, 3105, 0, 0, 0]],
-  [5.18, [0, 2, 4364, 0, 0, 0]],
-  [7.64, [0, 0, 1177, 0, 0, 0]],
-  [8.64, [0, 0, 474, 1, 0, 0]],
+  [3.28, [0, 18, 736, 0, 0, 0]],
+  [3.43, [0, 19, 1023, 0, 0, 0]],
+  [3.68, [0, 44, 2648, 0, 0, 0]],
+  [4.18, [0, 12, 3102, 0, 0, 0]],
+  [5.18, [0, 2, 4366, 0, 0, 0]],
+  [7.64, [0, 0, 1178, 0, 0, 0]],
+  [8.64, [0, 0, 471, 1, 0, 0]],
   [9.14, [0, 0, 195, 4, 0, 0]],
-  [9.39, [0, 0, 144, 3, 0, 0]],
+  [9.39, [0, 0, 145, 3, 0, 0]],
   [9.54, [0, 0, 43, 2, 0, 0]],
   [9.59, [0, 0, 46, 1, 0, 0]],
   [9.64, [0, 0, 14, 53, 0, 0]],
-  [9.69, [0, 0, 5, 38, 0, 0]],
-  [9.74, [0, 0, 11, 119, 0, 0]],
-  [9.89, [0, 0, 14, 186, 0, 0]],
+  [9.69, [0, 0, 4, 38, 0, 0]],
+  [9.74, [0, 0, 11, 120, 0, 0]],
+  [9.89, [0, 0, 14, 185, 0, 0]],
   [10.14, [0, 0, 29, 323, 0, 0]],
-  [10.64, [0, 0, 6, 649, 0, 0]],
+  [10.64, [0, 0, 6, 650, 0, 0]],
   [11.64, [0, 0, 2, 1123, 0, 0]],
   [13.64, [0, 0, 0, 1710, 0, 0]],
-  [17.64, [0, 0, 0, 285, 0, 0]],
-  [18.54, [0, 0, 0, 1023, 0, 0]],
-  [22.54, [0, 0, 0, 442, 0, 0]],
+  [17.64, [0, 0, 0, 284, 0, 0]],
+  [18.54, [0, 0, 0, 1025, 0, 0]],
+  [22.54, [0, 0, 0, 440, 0, 0]],
   [24.54, [0, 0, 0, 205, 0, 0]],
   [25.54, [0, 0, 0, 112, 1, 0]],
-  [26.04, [0, 0, 0, 62, 0, 0]],
+  [26.04, [0, 0, 0, 63, 0, 0]],
   [26.29, [0, 0, 0, 58, 0, 0]],
-  [26.54, [0, 0, 0, 6, 46, 0]],
+  [26.54, [0, 0, 0, 5, 47, 0]],
   [26.79, [0, 0, 0, 4, 64, 0]],
-  [27.04, [0, 0, 0, 2, 96, 0]],
-  [27.54, [0, 0, 0, 2, 214, 0]],
-  [28.54, [0, 0, 0, 1, 386, 0]],
-  [30.54, [0, 0, 0, 0, 655, 0]],
-  [34.54, [0, 0, 0, 0, 203, 0]],
-  [36.59, [0, 0, 0, 0, 314, 0]],
+  [27.04, [0, 0, 0, 2, 97, 0]],
+  [27.54, [0, 0, 0, 2, 212, 0]],
+  [28.54, [0, 0, 0, 1, 391, 0]],
+  [30.54, [0, 0, 0, 0, 651, 0]],
+  [34.54, [0, 0, 0, 0, 204, 0]],
+  [36.59, [0, 0, 0, 0, 316, 0]],
   [40.59, [0, 0, 0, 0, 86, 0]],
-  [42.59, [0, 0, 0, 0, 61, 2]],
-  [44.59, [0, 0, 0, 0, 3, 31]],
+  [42.59, [0, 0, 0, 0, 59, 2]],
+  [44.59, [0, 0, 0, 0, 1, 31]],
   [46.59, [0, 0, 0, 0, 0, 64]],
   [52.59, [0, 0, 0, 0, 0, 119]]
 ];
 // Middle 95% of calculated scores for each actual rarity, from work/s5_score_bands.py.
-const SCORE_INTERVALS = [[0, 0.56], [0.76, 3.04], [3.21, 9.32], [9.8, 25.93], [26.82, 42.92], [44.87, 145.02]];
+const SCORE_INTERVALS = [[0, 0.56], [0.76, 3.04], [3.21, 9.32], [9.8, 25.92], [26.81, 42.84], [44.87, 145.02]];
 // The graph squeezes high scores together so the low thresholds stay readable.
 const GRAPH_MAX = 80;
 const graphX = score => 100 * Math.log1p(Math.min(Math.max(score, 0), GRAPH_MAX)) / Math.log1p(GRAPH_MAX);
 const HISTORY_LIMIT = 10;
-const STAT_FIELDS = ['gold', 'silver', 'bronze', 'worldFirst', 'worldTop10', 'endorsements', 'deckRank'];
+const STAT_FIELDS = ['gold', 'silver', 'bronze', 'worldFirst', 'endorsements', 'deckRank'];
 const ROLE_FIELDS = ['governor', 'founder', 'delegate', 'honor'];
 
 const MESSAGES = {
@@ -271,7 +271,7 @@ function parseNation(doc) {
   const endorsements = endorsementText ? endorsementText.split(',').map(x => x.trim()).filter(Boolean).length : 0;
   const census = nation.getElementsByTagName('CENSUS')[0];
   const scales = census ? Array.from(census.getElementsByTagName('SCALE')) : [];
-  let gold = 0, silver = 0, bronze = 0, worldFirst = 0, worldTopTen = 0;
+  let gold = 0, silver = 0, bronze = 0, worldFirst = 0;
   let deckRank = 0;
   for (const scale of scales) {
     const id = Number(scale.getAttribute('id'));
@@ -285,7 +285,6 @@ function parseNation(doc) {
       else if (prank <= 10) bronze++;
     }
     if (rank === 1) worldFirst++;
-    if (rank <= 10) worldTopTen++;
     if (id === 86) deckRank = rank;
   }
   const honor = Array.from(nation.getElementsByTagName('WABADGE')).some(badge => {
@@ -296,7 +295,7 @@ function parseNation(doc) {
   return {
     status, region, population, endorsements,
     gold, silver, bronze,
-    worldFirst, worldTop10: Math.max(0, worldTopTen - worldFirst),
+    worldFirst,
     deckRank,
     delegate: status.toLowerCase().includes('delegate'),
     honor
@@ -308,7 +307,6 @@ function populateForm(data, regionFlags) {
   $('silver').value = data.silver;
   $('bronze').value = data.bronze;
   $('worldFirst').value = data.worldFirst;
-  $('worldTop10').value = data.worldTop10;
   $('endorsements').value = data.endorsements;
   $('deckRank').value = data.deckRank;
   $('governor').checked = regionFlags.governor;
@@ -342,7 +340,7 @@ function tierIndexFor(points) {
 
 function calcScore() {
   const g = number('gold'), s = number('silver'), b = number('bronze');
-  const first = number('worldFirst'), top210 = number('worldTop10');
+  const first = number('worldFirst');
   const gov = $('governor').checked ? 1 : 0;
   const founder = $('founder').checked ? 1 : 0;
   const delegate = $('delegate').checked ? 1 : 0;
@@ -361,7 +359,6 @@ function calcScore() {
   add('Gold stats', g, `${g} * 1 = ${g.toFixed(2)}`);
   add('Orange stats', 0.1 * s, `${s} * 0.10 = ${(0.1 * s).toFixed(2)}`);
   add('Green stats', 0.01 * b, `${b} * 0.01 = ${(0.01 * b).toFixed(2)}`);
-  add('World #2–10 stats', 0.1 * top210, `${top210} * 0.10 = ${(0.1 * top210).toFixed(2)}`);
   add('Governor', 1.5 * gov);
   add('Founder', 0.25 * founder);
   add('WA Delegate', 4 * delegate * (end > 0 ? 1 : 0));
